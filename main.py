@@ -14,7 +14,8 @@ LINE = (
 
 
 def main():
-    # Keep the output readable by the grader user.
+    # Keep the output readable by the grader user, whatever the umask
+    # of the sandbox process that launches this entry.
     os.umask(0o022)
     assert 1 <= len(LINE) <= 180 and LINE.strip()
     assert len(LINE.split()) <= 25
